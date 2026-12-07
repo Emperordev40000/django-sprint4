@@ -1,0 +1,10 @@
+<h2>{{ post.title }}</h2>
+<ul>
+  <li>Автор: {{ post.author.get_full_name|default:post.author.username }}</li>
+  <li>Место: {% if post.location %}{{ post.location.name }}{% else %}Планета Земля{% endif %}</li>
+  <li>Дата: {{ post.pub_date|date:"d E Y, H:i" }}</li>
+  <li>
+    Категория:
+    <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+  </li>
+</ul>
